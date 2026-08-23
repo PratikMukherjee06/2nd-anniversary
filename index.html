@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A special anniversary surprise made with love ❤️">
+  <title>For You ❤️</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@400;600;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
+
+  <!-- Favicon (heart emoji) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="no-scroll">
+
+  <!-- ═══ LOADING SCREEN ═══ -->
+  <div id="loading-screen">
+    <div class="loading-heart-container">
+      <div class="loading-heart"></div>
+      <div class="loading-glow"></div>
+    </div>
+    <p class="loading-text">Preparing something special...</p>
+    <div class="loading-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <!-- ═══ BACKGROUND MUSIC ═══ -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ═══ MUSIC TOGGLE ═══ -->
+  <button id="music-toggle" aria-label="Toggle Music" title="Toggle Music">
+    <div class="music-bars">
+      <span></span><span></span><span></span><span></span>
+    </div>
+  </button>
+
+  <!-- ═══ PROGRESS BAR ═══ -->
+  <div id="progress-container">
+    <div id="progress-bar"></div>
+    <div id="progress-heart">❤️</div>
+  </div>
+
+  <!-- ═══ PARTICLES CANVAS (for confetti/hearts) ═══ -->
+  <canvas id="particles-canvas"></canvas>
+
+  <!-- ═══ LIGHTBOX ═══ -->
+  <div id="lightbox">
+    <div class="lightbox-hearts"></div>
+    <button class="lightbox-close" aria-label="Close">✕</button>
+    <button class="lightbox-nav lightbox-prev" aria-label="Previous">‹</button>
+    <button class="lightbox-nav lightbox-next" aria-label="Next">›</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="Our memory">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <!--  MAIN CONTENT                                          -->
+  <!-- ═══════════════════════════════════════════════════════ -->
+  <main id="main-content">
+
+    <!-- ═══ PAGE 1 — THE BEST FRIEND QUESTION ═══ -->
+    <section id="page-1" class="section active-section">
+      <div class="floating-hearts" id="floating-hearts-1"></div>
+      <div class="section-glow glow-1"></div>
+      <div class="section-glow glow-2"></div>
+      <div class="page1-content">
+        <p class="hey-text">Hey, You... ✨</p>
+        <h1 class="bestfriend-question">Will you be my best friend?</h1>
+        <p class="bestfriend-subtitle">"I know you already are... but I wanted to ask properly."</p>
+
+        <div class="buttons-container" id="bf-buttons">
+          <button class="btn-primary btn-yes" id="btn-yes-bf">
+            <span>❤️</span> YES, OBVIOUSLY
+          </button>
+          <button class="btn-secondary btn-no" id="btn-no-bf">
+            <span>😏</span> NO
+          </button>
+        </div>
+
+        <div id="no-message-area"></div>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 2 — A LITTLE SECRET ═══ -->
+    <section id="page-2" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-2"></div>
+      <div class="section-glow glow-dark-1"></div>
+      <div class="page2-content">
+        <h2 class="good-choice">Good choice. 😌❤️</h2>
+        <p class="secret-text">But... I actually had something else to ask you.</p>
+        <button class="btn-mystery" id="btn-secret">
+          <span>Open My Little Secret</span>
+          <span class="arrow">→</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 3 — THE REAL QUESTION ═══ -->
+    <section id="page-3" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-3"></div>
+      <div class="section-glow glow-1"></div>
+      <div class="page3-content">
+        <h2 class="stay-with-me">Will you stay with me...</h2>
+
+        <div class="typing-container">
+          <div class="typing-text" id="typing-text">
+            <span class="line">...for all the little moments,</span>
+            <span class="line">the stupid arguments,</span>
+            <span class="line">the random laughs,</span>
+            <span class="line">the late-night conversations,</span>
+            <span class="line">the crazy plans,</span>
+            <span class="line">the annoying moments,</span>
+            <span class="line">and every beautiful day in between?</span>
+          </div>
+        </div>
+
+        <h2 class="lifetime-question" id="lifetime-q">
+          "Will you stay with me for a lifetime?" ❤️
+        </h2>
+
+        <div class="page3-buttons" id="page3-buttons">
+          <button class="btn-primary" id="btn-yes-lifetime">
+            <span>❤️</span> YES, ALWAYS
+          </button>
+          <button class="btn-secondary" id="btn-think">
+            <span>😏</span> Let me think...
+          </button>
+        </div>
+        <div id="think-message-area"></div>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 4 — OUR LITTLE STORY (PHOTO GALLERY) ═══ -->
+    <section id="page-4" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-4"></div>
+      <div class="gallery-header reveal">
+        <h2 class="gallery-title">A Little Piece of Us ❤️</h2>
+        <p class="gallery-subtitle">"Some moments deserve to be remembered forever."</p>
+      </div>
+      <div class="photo-gallery" id="photo-gallery">
+        <!-- Photos injected by JavaScript from config -->
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 5 — THINGS I LOVE ABOUT YOU ═══ -->
+    <section id="page-5" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-5"></div>
+      <div class="section-glow glow-dark-1"></div>
+      <div class="love-header reveal">
+        <h2 class="love-title">Things I Love About You</h2>
+        <div class="love-title-underline"></div>
+      </div>
+      <div class="love-cards-container" id="love-cards">
+        <!-- Cards injected by JavaScript from config -->
+      </div>
+      <div class="love-footer">
+        <p class="reveal">"And honestly... I could keep going forever."</p>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 6 — DUSTU-MISHTI MOMENT ═══ -->
+    <section id="page-6" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-6"></div>
+      <div class="section-glow glow-1"></div>
+      <div class="section-glow glow-2"></div>
+      <div class="page6-content">
+        <h2 class="problem-text reveal">One Small Problem...</h2>
+        <p class="page6-line reveal reveal-delay-2">You're kind of impossible to replace.</p>
+        <p class="page6-line reveal reveal-delay-4">So unfortunately for you...</p>
+        <h2 class="stuck-reveal reveal reveal-delay-6">You're stuck with me. 😌❤️</h2>
+        <p class="no-refunds reveal reveal-delay-8">"No refunds. No exchanges. Lifetime subscription. 😂❤️"</p>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 7 — THE ANNIVERSARY MESSAGE ═══ -->
+    <section id="page-7" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-7"></div>
+      <div class="section-glow glow-dark-1"></div>
+      <div class="section-glow glow-dark-2"></div>
+      <div class="anniversary-content">
+        <h2 class="anniversary-title reveal">Happy Anniversary, My Favorite Person ❤️</h2>
+        <div class="anniversary-message" id="anniversary-message">
+          <!-- Message paragraphs injected by JavaScript -->
+        </div>
+        <h2 class="happy-anniversary reveal">"Happy Anniversary ❤️"</h2>
+      </div>
+    </section>
+
+    <!-- ═══ PAGE 8 — OUR FOREVER ═══ -->
+    <section id="page-8" class="section hidden-section">
+      <div class="floating-hearts" id="floating-hearts-8"></div>
+      <div class="section-glow glow-1"></div>
+      <div class="section-glow glow-2"></div>
+      <div class="section-glow glow-3"></div>
+      <div class="forever-content">
+        <p class="forever-so reveal">So...</p>
+        <h2 class="forever-line reveal reveal-delay-2">Will you choose me again?</h2>
+        <h2 class="forever-line reveal reveal-delay-4">And again?</h2>
+        <h2 class="forever-line reveal reveal-delay-5">And again?</h2>
+        <h2 class="forever-final reveal reveal-delay-7">
+          "Because I think I'd choose you every single time. ❤️"
+        </h2>
+        <button class="btn-restart reveal reveal-delay-8" id="btn-restart">
+          <span>↻</span> Start Our Story Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="site-footer hidden-section" id="site-footer">
+    <p>Made with <span class="footer-heart">❤️</span> just for you</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+
+</body>
+</html>
